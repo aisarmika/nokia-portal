@@ -1,0 +1,71 @@
+# Up to 8 feeds per group (keys 1-8). id: a-z 0-9 _ - (max 16 chars), unique.
+# group = "security" puts a feed under Security -> Security news instead of News.
+# Edit and `docker compose restart app`.
+
+[[feed]]
+id = "mm"
+name = "Malay Mail"
+url = "https://www.malaymail.com/feed/rss/malaysia"
+
+[[feed]]
+id = "fmt"
+name = "Free Malaysia Today"
+url = "https://www.freemalaysiatoday.com/feed/"
+
+[[feed]]
+id = "soya"
+name = "SoyaCincau"
+url = "https://soyacincau.com/feed/"
+
+[[feed]]
+id = "thn"
+name = "The Hacker News"
+url = "https://feeds.feedburner.com/TheHackersNews"
+
+[[feed]]
+id = "bc"
+name = "BleepingComputer"
+url = "https://www.bleepingcomputer.com/feed/"
+
+# ---- Security news (Security -> 5) ------------------------------------------
+[[feed]]
+id = "mycert"
+name = "MyCERT advisories"
+url = "https://www.mycert.org.my/portal/rss"
+group = "security"
+
+[[feed]]
+id = "cisa"
+name = "CISA advisories"
+url = "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+group = "security"
+
+[[feed]]
+id = "isc"
+name = "SANS Internet Storm Center"
+url = "https://isc.sans.edu/rssfeed_full.xml"
+group = "security"
+
+[[feed]]
+id = "k8scve"
+name = "Kubernetes CVEs"
+url = "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/feed.xml"
+group = "security"
+
+[[feed]]
+id = "awssec"
+name = "AWS security bulletins"
+url = "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+group = "security"
+
+[[feed]]
+id = "krebs"
+name = "Krebs on Security"
+url = "https://krebsonsecurity.com/feed/"
+group = "security"
+
+[[feed]]
+id = "schneier"
+name = "Schneier on Security"
+url = "https://www.schneier.com/feed/atom/"
+group = "security"

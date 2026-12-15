@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<form action="/gb" method="get"><input type="hidden" name="rom" value="{{ g.name }}"><input type="hidden" name="n" value="{{ g.nonce }}"><input class="w" type="tel" name="s" value="{{ g.last }}" inputmode="numeric" pattern="[0-9]*" maxlength="20"> <button type="submit">Go</button></form>
+<p class="m">Hold each key to type its digit. 2↑ 8↓ 4← 6→ 5A 1B 3Start 7Sel 0wait. Example: 6666 = 4 steps right. Up to 20.</p>
+<p><a href="/gb?rom={{ g.name|urlencode }}">Back to game</a></p>
+{% endblock %}

@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="HandheldFriendly" content="true"><meta name="MobileOptimized" content="240">{% block meta %}{% endblock %}<title>{{ title }}</title>
+<style>body{margin:0;padding:0 3px 3px;font:15px/1.35 sans-serif;color:#111;background:#fff;word-wrap:break-word}h1{font-size:15px;margin:0 -3px 3px;padding:3px;background:#123;color:#fff}a{color:#0645ad}.k{display:block;padding:4px 0;border-bottom:1px solid #ddd;text-decoration:none}.m{color:#666;font-size:12px}.e{color:#a00}.w{color:#a50}.ok{color:#070}p{margin:4px 0}input,select,textarea,button{font-size:15px;max-width:100%;box-sizing:border-box}.w{width:100%}.f{margin-top:6px;padding-top:3px;border-top:1px solid #999;font-size:13px}form{margin:4px 0}</style>
+</head><body>
+{% block header %}<h1>{% block h1 %}{{ title }}{% endblock %}</h1>{% endblock %}
+{% block body %}{% endblock %}
+{% block footer %}{% if authed %}<div class="f"><a href="/" accesskey="9">9 Home</a>{% block foot %}{% endblock %}<form method="post" action="/panic"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" accesskey="0" class="e">0 PANIC: kill all sessions</button></form></div>{% endif %}{% endblock %}
+</body></html>

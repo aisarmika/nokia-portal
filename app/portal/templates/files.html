@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, pager with context %}
+{% block body %}
+{% if ok %}<p class="ok">Deleted from the Pi.</p>{% endif %}
+{% for f in files %}{{ k(loop.index, "/files/f?n=" ~ (f.name|urlencode), f.name[:60], f.size|size ~ " · " ~ f.mtime|ts) }}
+{% else %}<p>No files yet.</p>{% endfor %}
+{{ pager(p, pages, "/files?") }}
+<p class="m">{{ count }} files, {{ total|size }}. From your PC: scripts/to-phone.sh song.mp3</p>
+{% endblock %}

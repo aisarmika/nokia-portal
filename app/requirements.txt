@@ -1,0 +1,25 @@
+# Core web stack
+fastapi>=0.115,<1
+starlette>=0.40
+uvicorn[standard]>=0.32
+jinja2>=3.1.4
+python-multipart>=0.0.20
+pydantic-settings>=2.7
+httpx>=0.27
+tzdata
+
+# News
+feedparser>=6.0.11
+trafilatura>=2.0
+
+# Network allowlist (GeoLite2-ASN lookups)
+maxminddb>=2.6
+
+# Integrations
+spotipy>=2.24
+telethon>=1.37
+pillow>=10.4
+qrcode>=8.0
+
+# Game Boy player (/gb)
+pyboy>=2.9,<3

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}
+{% for f in feeds %}{{ k(loop.index, "/news/" ~ f.id, f.name) }}{% else %}<p>No feeds configured.</p>{% endfor %}
+{% endblock %}

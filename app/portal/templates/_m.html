@@ -1,0 +1,6 @@
+{% macro k(n, href, label, sub="") %}<a class="k" href="{{ href }}"{% if n %} accesskey="{{ n }}"{% endif %}>{% if n %}<b>{{ n }}</b> {% endif %}{{ label }}{% if sub %}<br><span class="m">{{ sub }}</span>{% endif %}</a>
+{% endmacro %}
+{% macro hidden() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro btn(n, label, cls="") %}<button type="submit"{% if n %} accesskey="{{ n }}"{% endif %}{% if cls %} class="{{ cls }}"{% endif %}>{% if n %}{{ n }} {% endif %}{{ label }}</button>{% endmacro %}
+{% macro pager(p, pages, base) %}{% if pages > 1 %}<p>{% if p > 1 %}<a href="{{ base }}p={{ p - 1 }}" accesskey="*">* Prev</a> {% endif %}<span class="m">{{ p }}/{{ pages }}</span>{% if p < pages %} <a href="{{ base }}p={{ p + 1 }}" accesskey="#"># Next</a>{% endif %}</p>{% endif %}
+{% endmacro %}

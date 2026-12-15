@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block h1 %}{{ feed.name }}{% endblock %}
+{% block body %}
+{% if p == 1 %}<p><b>{{ art.title }}</b></p>{% if not art.extracted %}<p class="m">Summary only (full text unavailable).</p>{% endif %}{% endif %}
+{% for para in paras %}<p>{{ para }}</p>{% endfor %}
+{{ pager(p, pages, "/news/" ~ feed.id ~ "/" ~ n ~ "?") }}
+{% endblock %}
+{% block foot %} · <a href="/news/{{ feed.id }}">List</a>{% endblock %}

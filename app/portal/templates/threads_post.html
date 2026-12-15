@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, hidden, btn with context %}
+{% block body %}
+{% if ok %}<p class="ok">Replied.</p>{% endif %}
+<p>{{ post.text }}<br><span class="m">{{ post.author }} {{ post.when|hm }}</span></p>
+<p><b>Replies</b></p>
+{% for r in replies %}{{ k(loop.index if loop.index < 9 else "", "/threads/" ~ r.id, r.text[:100], "@" ~ r.author ~ " " ~ (r.when|hm)) }}{% else %}<p class="m">No replies.</p>{% endfor %}
+<form method="post" action="/threads/{{ post.id }}">{{ hidden() }}<textarea class="w" name="text" rows="2" maxlength="{{ max_len }}"></textarea>{{ btn("#", "Reply") }}</form>
+{% endblock %}
+{% block foot %} · <a href="/threads" accesskey="*">* Threads</a>{% endblock %}

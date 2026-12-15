@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, btn with context %}
+{% block body %}
+{{ k(1, "/security/vulns/mine", "Your stack" ~ (" (" ~ new ~ " NEW)" if new else ""), mine ~ " exploited bugs · " ~ mine_week ~ " added this week") }}
+{{ k(2, "/security/vulns/new", "Everything new, 30 days", all_week ~ " added this week") }}
+{{ k(3, "/security/vulns/stack", "What counts as your stack", groups ~ " groups, config/stack.toml") }}
+<form action="/security/vulns/lookup" method="get"><p>CVE lookup (e.g. 2024 3094)<br><input name="q" class="w" accesskey="4">{{ btn(5, "Look up") }}</p></form>
+<p class="m">CISA KEV {{ version }}: {{ total }} bugs attackers are exploiting now. Checked {{ fetched|ts }}. Lookup adds EPSS (odds of exploitation in 30 days) and the NVD CVSS score.</p>
+{% endblock %}
+{% block foot %} · <a href="/security">Security</a>{% endblock %}

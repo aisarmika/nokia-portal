@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, hidden, btn with context %}
+{% block body %}
+<p><b>{{ f.name }}</b><br><span class="m">{{ f.size|size }} · {{ kind }} · {{ f.mtime|ts }}</span></p>
+{{ k(1, href, "Download to phone", "start within 60 s · music: save to Audio") }}
+<form method="post" action="/files/delete">{{ hidden() }}<input type="hidden" name="n" value="{{ f.name }}">{{ btn(2, "Delete from Pi") }}</form>
+{% endblock %}
+{% block foot %} · <a href="/files" accesskey="*">* Files</a>{% endblock %}

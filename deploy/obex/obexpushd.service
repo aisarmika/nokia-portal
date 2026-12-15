@@ -1,0 +1,23 @@
+# Bluetooth OBEX Object Push receiver: send photos from the Nokia to the Pi
+# over Bluetooth (no mobile data). Install to /etc/systemd/system/.
+[Unit]
+Description=OBEX Push receiver for Nokia photo transfer
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+User=obex
+Group=obex
+# -B: listen on Bluetooth RFCOMM channel 9, -n: stay in foreground,
+# -o: write received files here (inside the portal's upload dir).
+ExecStart=/usr/bin/obexpushd -B9 -n -o /srv/nokia-portal/data/uploads/bluetooth
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/nokia-portal/data/uploads/bluetooth
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

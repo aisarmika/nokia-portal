@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}<p class="e">{{ svc }} is not set up yet.</p><ol class="m">{% for s in steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endblock %}

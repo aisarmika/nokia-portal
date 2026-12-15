@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import hidden, btn with context %}
+{% block body %}
+{% if ok %}<p class="ok">Session ended.</p>{% endif %}
+{% for s in sessions %}<form method="post" action="/security/sessions/end">{{ hidden() }}<input type="hidden" name="sid" value="{{ s.sid }}"><p>{% if s.sid == me %}<b>This phone</b>{% else %}<b>Other</b>{% endif %} · since {{ s.created|ts }}<br><span class="m">{{ s.ip or "?" }} · last seen {{ s.seen|ts }}<br>{{ s.ua[:70] }}</span><br>{{ btn(loop.index, "End this session") }}</p></form>
+{% endfor %}
+<p class="m">Ending a session logs that browser out. 0 PANIC ends all of them.</p>
+{% endblock %}
+{% block foot %} · <a href="/security/log">Log</a>{% endblock %}

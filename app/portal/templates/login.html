@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import hidden with context %}
+{% block h1 %}{{ "Pi Portal" if mode == "login" else "Confirm it's you" }}{% endblock %}
+{% block body %}
+{% if err %}<p class="e">{{ err }}</p>{% endif %}
+<p>{{ "Enter the 6-digit code from your authenticator app." if mode == "login" else "Private area: enter a fresh 6-digit code." }}</p>
+<form method="post" action="{{ "/login" if mode == "login" else "/login/step-up" }}">{% if mode != "login" %}{{ hidden() }}{% endif %}<input type="hidden" name="next" value="{{ next }}"><input class="w" type="tel" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="11" autocomplete="one-time-code" accesskey="1"><button type="submit" accesskey="5">5 OK</button></form>
+<p class="m">No phone? Type a 10-digit backup code. Each code works once. 3 wrong = 15 min lock.</p>
+{% endblock %}

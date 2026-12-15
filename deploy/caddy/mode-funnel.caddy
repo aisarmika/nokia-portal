@@ -1,0 +1,9 @@
+# Funnel mode: tailscaled forwards raw TLS with a PROXY v2 header carrying the real
+# client IP. Only accept that header from tailscaled itself (same network namespace).
+listener_wrappers {
+	proxy_protocol {
+		timeout 5s
+		allow 127.0.0.1/32 ::1/128
+	}
+	tls
+}

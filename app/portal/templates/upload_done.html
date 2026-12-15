@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}<p class="ok">Saved {{ f.size|size }} ({{ f.mime }})</p><p class="m">{{ f.rel }}</p>{{ k(1, "/upload", "Upload another") }}{% endblock %}

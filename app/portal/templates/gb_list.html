@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}
+{% for r in roms[:8] %}{{ k(0, "/gb?rom=" ~ r|urlencode, r.rsplit(".", 1)[0], "playing now" if r == current else "") }}{% endfor %}
+{% endblock %}

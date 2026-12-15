@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import hidden with context %}
+{% block body %}
+<form action="/spotify/search" method="get"><input class="w" type="text" name="q" value="{{ q }}" maxlength="80"><select name="t">{% for key, label in kinds.items() %}<option value="{{ key }}"{% if key == t %} selected{% endif %}>{{ label }}</option>{% endfor %}</select><button type="submit">Go</button></form>
+{% if err %}<p class="e">{{ err }}</p>{% endif %}
+{% for it in items %}<form method="post" action="/spotify/play">{{ hidden() }}<input type="hidden" name="uri" value="{{ it.uri }}"><button type="submit" class="w" accesskey="{{ loop.index }}">{{ loop.index }} {{ it.name }}</button><span class="m">{{ it.sub }}</span></form>
+{% else %}{% if q %}<p>No results.</p>{% endif %}{% endfor %}
+{% endblock %}
+{% block foot %} · <a href="/spotify" accesskey="*">* Player</a>{% endblock %}

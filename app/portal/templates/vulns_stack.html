@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block body %}
+{% for g, words in groups %}<p><b>{{ g }}</b><br><span class="m">{{ words|join(", ") }}</span></p>
+{% endfor %}
+{{ pager(p, pages, "/security/vulns/stack?") }}
+<p class="m">Edit config/stack.toml on the Pi, then restart the app.</p>
+{% endblock %}
+{% block foot %} · <a href="/security/vulns">Vulns</a>{% endblock %}

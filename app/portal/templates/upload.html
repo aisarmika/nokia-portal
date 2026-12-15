@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_m.html" import hidden, btn with context %}
+{% block body %}
+<form method="post" action="/upload" enctype="multipart/form-data">{{ hidden() }}<input type="file" name="file" accept="image/jpeg,video/mp4,video/3gpp"><br>{{ btn(1, "Upload") }}</form>
+<p class="m">JPEG, MP4 or 3GP, max {{ max_mb }} MB. Location and other metadata are removed before storing.</p>
+{% if recent %}<p><b>Recent</b></p>{% for f in recent %}<p class="m">{{ f.rel }} · {{ f.size|size }}</p>{% endfor %}{% endif %}
+{% endblock %}

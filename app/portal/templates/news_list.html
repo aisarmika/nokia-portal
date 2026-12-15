@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}
+{% for h in items %}{{ k(loop.index if loop.index < 9 else "", "/news/" ~ feed.id ~ "/" ~ loop.index, h.title, h.published|hm) }}{% else %}<p>No stories.</p>{% endfor %}
+<p class="m">Updated {{ age }} min ago · <a href="/news/{{ feed.id }}?r=1" accesskey="#"># Refresh</a></p>
+{% endblock %}
+{% block foot %} · <a href="{{ "/security/news" if feed.group == "security" else "/news" }}" accesskey="*">* Feeds</a>{% endblock %}

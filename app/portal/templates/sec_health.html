@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block body %}
+{% for name, lines in sections %}<p><b>{{ name }}</b></p>
+{% for l in lines %}<p{% if l.level == "warn" %} class="w"{% elif l.level == "bad" %} class="e"{% endif %}>{{ "! " if l.level == "warn" else "!! " if l.level == "bad" else "" }}{{ l.label }}: {{ l.value }}</p>
+{% endfor %}{% endfor %}
+{{ pager(p, pages, "/security/health?") }}
+{% if at %}<p class="m">Checked {{ at|ts }} by host-health.py (every 5 min)</p>{% endif %}
+{% endblock %}
+{% block foot %} · <a href="/security">Security</a>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block header %}{% endblock %}
+{% block body %}
+{% set q = "/gb?rom=" ~ g.name|urlencode ~ "&n=" ~ g.nonce ~ "&s=" %}
+<style>body{padding:0}.g{width:240px;border-collapse:collapse;table-layout:fixed}.g td{padding:0;border:1px solid #999;text-align:center}.g a{display:block;padding:2px 0;text-decoration:none;font:bold 14px sans-serif}img{display:block}</style>
+<img src="/gb/screen.png?rom={{ g.name|urlencode }}&v={{ g.presses }}-{{ g.nonce }}" width="240" height="216" alt="screen">
+<table class="g"><tr><td><a href="{{ q }}4">←</a></td><td><a href="{{ q }}2">↑</a></td><td><a href="{{ q }}8">↓</a></td><td><a href="{{ q }}6">→</a></td><td><a href="{{ q }}5">A</a></td><td><a href="{{ q }}1">B</a></td></tr>
+<tr><td><a href="{{ q }}3">Start</a></td><td><a href="{{ q }}7">Sel</a></td><td><a href="{{ q }}0">Wait</a></td><td><a href="{{ q }}{{ g.last[-1:] * 4 }}">×4</a></td><td><a href="/gb/type?rom={{ g.name|urlencode }}">Type</a></td><td><a href="/">Home</a></td></tr></table>
+{% endblock %}
+{% block footer %}{% endblock %}

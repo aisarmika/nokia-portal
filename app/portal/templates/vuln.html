@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+{% if v %}<p><b>{{ v.vendor }} {{ v.product }}</b><br>{{ v.name }}</p>
+<p class="e">Exploited in the wild · listed {{ v.added|ymd }} {{ v.added[:4] }}{% if v.ransomware %} · used by ransomware{% endif %}</p>
+{% if group %}<p class="m">In your stack: {{ group }}</p>{% endif %}
+<p>{{ v.desc }}</p>
+<p><b>Fix:</b> {{ v.action }}</p>
+<p class="m">CISA deadline {{ v.due }}{% if v.cwes %} · {{ v.cwes }}{% endif %}</p>
+{% else %}<p class="ok">Not on CISA's exploited list.</p>{% endif %}
+{% if epss %}<p>EPSS <b>{{ "%.1f"|format(epss[0] * 100) }}%</b> chance of exploitation in 30 days (above {{ "%.0f"|format(epss[1] * 100) }}% of CVEs)</p>{% endif %}
+{% if nvd %}<p>CVSS {{ nvd.cvss }} <b>{{ nvd.score if nvd.score is not none else "n/a" }} {{ nvd.severity }}</b> · NVD {{ nvd.published|ymd }} {{ nvd.published[:4] }} · {{ nvd.status }}</p>
+{% if not v %}<p>{{ nvd.desc }}</p>{% endif %}
+{% else %}<p class="m">NVD details unavailable right now.</p>{% endif %}
+{% endblock %}
+{% block foot %} · <a href="/security/vulns">Vulns</a>{% endblock %}

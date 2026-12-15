@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Boy</title>
+<style>
+html,body{margin:0;padding:0;background:#0b0d0b;color:#ccc;font:12px/1.3 sans-serif;overflow:hidden}
+#game,#pick{width:240px}
+#wrap{position:relative;width:240px;height:216px}
+#s{display:block;width:240px;height:216px;background:#0f380f;image-rendering:pixelated}
+#bar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:190px;padding:7px 11px;
+  border-radius:7px;background:rgba(15,56,15,.93);border:1px solid #8bac0f;color:#e8f6d0;
+  font:bold 11px/1.35 sans-serif;text-align:center}
+#bar:empty{display:none}
+#panel{height:104px;box-sizing:border-box;padding:5px 6px 0;background:linear-gradient(#1a1f1a,#0b0d0b);
+  border-top:1px solid #2d372d;color:#8f9e8f;font:10px/1.2 sans-serif}
+#top{display:flex;justify-content:space-between;align-items:center;height:14px;margin-bottom:6px}
+#name{color:#cfe3b8;font-weight:bold;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+#turbo{padding:0 6px;border-radius:7px;background:#9bbc0f;color:#0f380f;font:bold 9px/14px sans-serif}
+#keys{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px 2px}
+#keys span{white-space:nowrap}
+#keys b{display:inline-block;min-width:11px;padding:0 3px;margin-right:3px;border:1px solid #475447;
+  border-bottom-width:2px;border-radius:3px;background:#262d26;color:#e6f0dc;font:bold 9px/11px sans-serif;text-align:center}
+#hint{margin-top:7px;color:#5d6a5d;font-size:9px;white-space:nowrap;overflow:hidden}
+h1{font-size:14px;margin:0;padding:5px 6px;background:#0f380f;color:#e8f6d0}
+#menu{list-style:none;margin:0;padding:0}
+#menu li{padding:8px 7px;border-bottom:1px solid #222a22;color:#bcc9bc}
+#menu li.on{background:#306230;color:#fff}
+p{margin:6px}
+.m{color:#6f7d6f;font-size:10px}
+</style></head><body>
+{% if not available %}<h1>Game Boy</h1><p>The Game Boy player is not installed on the Pi (pip package pyboy).</p>
+{% elif not roms %}<h1>Game Boy</h1><p>No games yet. Copy a .gb or .gbc file into data/roms on the Pi, then reopen.</p>
+{% else %}
+<div id="pick"><h1>Choose a game</h1><ul id="menu">{% for r in roms %}<li data-rom="{{ r }}">{{ r.rsplit(".", 1)[0] }}</li>{% endfor %}<li data-href="/cp/music-test">♪ Music test</li></ul><p class="m">▲▼ to choose, OK to play</p></div>
+<div id="game" hidden><div id="wrap"><canvas id="s" width="240" height="216"></canvas><div id="bar">Connecting…</div></div>
+<div id="panel"><div id="top"><span id="name"></span><span id="turbo" hidden>2× SPEED</span></div>
+<div id="keys"><span><b>▲▼◀▶</b>move</span><span><b>OK</b>A</span><span><b>R</b>B</span>
+<span><b>L</b>start</span><span><b>7</b>select</span><span><b>0</b>2×</span></div>
+<div id="hint">Hold to walk · keypad 2 4 6 8 · 5 · 1 · 3 · red key exits</div></div></div>
+<script src="/cp/app.js"></script>
+{% endif %}
+</body></html>

@@ -1,0 +1,51 @@
+# Ingress through Tailscale Funnel: no router port forwards, works behind CGNAT and
+# double NAT. Tailscale's relays only see encrypted bytes; TLS ends in Caddy on the Pi.
+#
+# Enable in .env (list every compose file you use, in order):
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.funnel.yml
+#   PORTAL_DOMAIN=<hostname>.<your-tailnet>.ts.net
+#
+# Flow: phone/Opera ─TLS─▶ Funnel relay ─▶ tailscaled (this container)
+#        ─raw TCP + PROXY v2 (real client IP)─▶ Caddy :443 in the same network namespace
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    hostname: ${PORTAL_TS_HOSTNAME:-nokia}
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]               # userspace networking needs no capabilities
+    environment:
+      TS_USERSPACE: "true"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SOCKET: /var/run/tailscale/tailscaled.sock
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_AUTHKEY: ${TS_AUTHKEY:-}  # empty = interactive login link in `docker compose logs tailscale`
+      TS_AUTH_ONCE: "true"
+    volumes:
+      - ts_state:/var/lib/tailscale      # node identity (backup: see README)
+      - ./deploy/tailscale:/config:ro
+      - ts_socket:/var/run/tailscale
+    tmpfs: ["/tmp"]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+    mem_limit: 128m
+    networks:
+      edge:
+        ipv4_address: 172.30.0.10   # Caddy shares this namespace: the app trusts this IP
+
+  caddy:
+    network_mode: service:tailscale
+    networks: !reset null
+    ports: !reset []
+    depends_on:
+      tailscale: { condition: service_started }
+    environment:
+      PORTAL_CADDY_MODE: funnel      # deploy/caddy/mode-funnel.caddy: accept PROXY protocol
+    volumes:
+      - ts_socket:/var/run/tailscale # Caddy gets the *.ts.net certificate from tailscaled
+
+volumes:
+  ts_state:
+  ts_socket:

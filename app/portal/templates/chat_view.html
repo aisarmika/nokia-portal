@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import hidden, btn with context %}
+{% block body %}
+{% if sent %}<p class="ok">Sent.</p>{% endif %}
+{% for m in msgs %}<p{% if m.outgoing %} style="text-align:right"{% endif %}><span class="m">{{ m.sender }} {{ m.when|hm }}</span><br>{{ m.text }}</p>{% else %}<p>No messages.</p>{% endfor %}
+<form method="post" action="/chat/{{ p.key }}/{{ cid }}">{{ hidden() }}<textarea class="w" name="text" rows="2" maxlength="{{ max_len }}"></textarea>{{ btn(1, "Send") }}</form>
+{% endblock %}
+{% block foot %} · <a href="/chat/{{ p.key }}" accesskey="*">* Chats</a>{% endblock %}

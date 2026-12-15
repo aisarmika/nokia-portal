@@ -1,0 +1,37 @@
+<icecast>
+  <location>Raspberry Pi</location>
+  <admin>root@localhost</admin>
+  <hostname>icecast</hostname>
+  <limits>
+    <clients>4</clients>
+    <sources>1</sources>
+    <queue-size>524288</queue-size>
+    <client-timeout>30</client-timeout>
+    <header-timeout>15</header-timeout>
+    <!-- librespot sends nothing while paused: keep the source mounted -->
+    <source-timeout>86400</source-timeout>
+    <burst-on-connect>1</burst-on-connect>
+    <burst-size>65536</burst-size>
+  </limits>
+  <authentication>
+    <source-password>__SOURCE_PASSWORD__</source-password>
+    <relay-password>__ADMIN_PASSWORD__</relay-password>
+    <admin-user>admin</admin-user>
+    <admin-password>__ADMIN_PASSWORD__</admin-password>
+  </authentication>
+  <listen-socket><port>8000</port></listen-socket>
+  <fileserve>0</fileserve>
+  <paths>
+    <basedir>/usr/share/icecast2</basedir>
+    <logdir>/tmp</logdir>
+    <webroot>/usr/share/icecast2/web</webroot>
+    <adminroot>/usr/share/icecast2/admin</adminroot>
+    <pidfile>/tmp/icecast.pid</pidfile>
+  </paths>
+  <logging>
+    <accesslog>-</accesslog>
+    <errorlog>-</errorlog>
+    <loglevel>2</loglevel>
+  </logging>
+  <security><chroot>0</chroot></security>
+</icecast>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block h1 %}Pi Portal{% endblock %}
+{% block body %}
+{% for href, label, sub in menu %}{{ k(loop.index, href, label, sub) }}{% endfor %}
+<p class="m">1-{{ menu|length }} open · 9 home · 0 PANIC (logs out everything)</p>
+{% endblock %}

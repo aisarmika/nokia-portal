@@ -1,0 +1,67 @@
+# Caddy: automatic HTTPS (Let's Encrypt, or Tailscale for *.ts.net names), TLS 1.2 + 1.3.
+#
+# Traffic model: HTML arrives from Opera Mini's proxy servers; media is fetched
+# directly by the phone's native player. The app decides which is allowed
+# (ASN/CIDR checks). Optionally, Caddy can silently drop everything else first:
+#   docker compose exec -T app python -m portal.cli edge-cidrs > deploy/caddy/edge-allow.caddy
+#   docker compose restart caddy
+{
+	email {$ACME_EMAIL}
+	# RSA certificate: older embedded TLS stacks often lack ECDSA support.
+	key_type rsa2048
+	servers {
+		protocols h1 h2
+		# direct (router port forward) or funnel (Tailscale, see docker-compose.funnel.yml)
+		import mode-{$PORTAL_CADDY_MODE:direct}.caddy
+	}
+}
+
+{$PORTAL_DOMAIN} {
+	tls {
+		protocols tls1.2 tls1.3
+		ciphers TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+	}
+
+	# Silent drop (connection closed, no response) for IPs outside Opera's and
+	# the Malaysian carriers' ranges. No-op until edge-allow.caddy is generated.
+	import edge-allow*.caddy
+
+	encode gzip
+
+	@upload path /upload
+	request_body @upload {
+		max_size 26MB
+	}
+	@notupload not path /upload
+	request_body @notupload {
+		max_size 64KB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy app:8000 {
+		# Caddy sets X-Forwarded-For to the connecting IP (an Opera proxy node or
+		# the phone). It discards the X-Forwarded-For that the peer sent, so pass
+		# that on separately: the app trusts it only when the peer is Opera.
+		header_up X-Orig-Forwarded-For {http.request.header.X-Forwarded-For}
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+
+	# Access log: no query strings (codes, media tokens, searches), no cookies.
+	log {
+		output stdout
+		format filter {
+			request>uri regexp "\?.*$" "?***"
+			request>headers>Cookie delete
+			request>headers>Referer delete
+			request>headers>X-Forwarded-For delete
+		}
+	}
+}

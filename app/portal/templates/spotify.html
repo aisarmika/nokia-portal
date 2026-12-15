@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, hidden with context %}
+{% block body %}
+{% if ok %}<p class="ok">OK: {{ ok }}</p>{% endif %}
+{% if err %}<p class="e">{{ err }}</p>{% endif %}
+{% if now %}<p><b>{{ now.track }}</b><br><span class="m">{{ now.artist }} · {{ "playing" if now.playing else "paused" }} on {{ now.device }}</span></p>{% else %}<p class="m">Nothing playing.</p>{% endif %}
+{{ k(2, "/spotify/search", "Search") }}
+{% for c, n, label in [("pause" if now and now.playing else "resume", 3, "Pause" if now and now.playing else "Play"), ("next", 4, "Next"), ("prev", 5, "Previous"), ("here", 6, "Move playback to Pi")] %}<form method="post" action="/spotify/cmd">{{ hidden() }}<input type="hidden" name="c" value="{{ c }}"><button type="submit" accesskey="{{ n }}">{{ n }} {{ label }}</button></form>
+{% endfor %}
+{% endblock %}

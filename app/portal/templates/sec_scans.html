@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<p><b>{{ today }}</b> blocked today · {{ tracked }} IPs tracked<br><span class="m">{% for d, n in days %}{{ d }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</span></p>
+<p>{% for key, label in [("ips", "1 Top IPs"), ("paths", "2 Paths"), ("recent", "3 Latest")] %}{% if v == key %}<b>{{ label }}</b>{% else %}<a href="/security/scans?v={{ key }}" accesskey="{{ label[0] }}">{{ label }}</a>{% endif %} {% endfor %}</p>
+{% for ip, r in ips %}<p>{{ ip }} <b>x{{ r.n }}</b><br><span class="m">AS{{ r.asn or "?" }} {{ r.org }} · {{ r.why }}<br>{{ (r.paths|dictsort(by="value", reverse=true))[:3]|map("first")|join(" ") }}</span></p>
+{% endfor %}
+{% for path, n in paths %}<p>{{ n }} <span class="m">{{ path }}</span></p>
+{% endfor %}
+{% for t, ip, path, why in recent %}<p class="m">{{ t|ts("%d %H:%M") }} {{ ip }} {{ path }}</p>
+{% endfor %}
+{% if not (ips or paths or recent) %}<p class="m">Nothing blocked yet.</p>{% endif %}
+<p class="m">Requests not from Opera + a Malaysian carrier got a bare 403 and never saw a page.</p>
+{% endblock %}
+{% block foot %} · <a href="/security">Security</a>{% endblock %}

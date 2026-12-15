@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, pager with context %}
+{% block body %}
+{% for v, g in rows %}{{ k(loop.index, "/security/vulns/cve/" ~ v.cve, v.vendor ~ " " ~ v.product, ("NEW · " if v.added > seen else "") ~ (v.added|ymd) ~ " · " ~ v.cve ~ (" · ransomware" if v.ransomware else "") ~ (" · " ~ g if g else "")) }}
+{% else %}<p>Nothing matched.</p>{% endfor %}
+{{ pager(p, pages, base) }}
+{% endblock %}
+{% block foot %} · <a href="/security/vulns">Vulns</a>{% endblock %}

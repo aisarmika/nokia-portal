@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block body %}
+<form action="/maps" method="get">From<input class="w" type="text" name="a" value="{{ a }}" maxlength="100">To<input class="w" type="text" name="b" value="{{ b }}" maxlength="100"><select name="m">{% for x in modes %}<option{% if x == m %} selected{% endif %}>{{ x }}</option>{% endfor %}</select><button type="submit" accesskey="1">1 Go</button></form>
+{% if err %}<p class="e">{{ err }}</p>{% endif %}
+{% if route %}
+{% if p == 1 %}<p class="m">{{ route.origin.label }} → {{ route.dest.label }}<br><b>{{ route.distance|km }} · {{ (route.duration // 60)|int }} min</b></p>{% if static %}<img src="/maps/img/{{ route.key }}.jpg" width="240" height="240" alt="map">{% endif %}{% endif %}
+<ol start="{{ first }}">{% for s in steps %}<li>{{ s.text }} <span class="m">{{ s.distance|km }}</span></li>{% endfor %}</ol>
+{{ pager(p, pages, "/maps?a=" ~ a|urlencode ~ "&b=" ~ b|urlencode ~ "&m=" ~ m ~ "&") }}
+{% endif %}
+{% endblock %}

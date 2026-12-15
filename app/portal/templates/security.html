@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}
+{{ k(1, "/security/log", "Portal log" ~ (" (" ~ alerts ~ " alerts)" if alerts else ""), login_sub) }}
+{{ k(2, "/security/scans", "Scanner watch", scans ~ " blocked today") }}
+{{ k(3, "/security/health", "Homelab health", health) }}
+{{ k(4, "/security/vulns", "Exploited vulns" ~ (" (" ~ new ~ " new)" if new else ""), vulns_sub) }}
+{{ k(5, "/security/news", "Security news", "MyCERT, CISA, SANS ISC, k8s, AWS...") }}
+{% endblock %}

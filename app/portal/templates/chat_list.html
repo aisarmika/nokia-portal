@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}
+{% for c in chats %}{{ k(loop.index if loop.index < 9 else "", "/chat/" ~ p.key ~ "/" ~ c.id, c.title ~ (" (" ~ c.unread ~ ")" if c.unread else ""), c.last) }}{% else %}<p>{{ "No unread chats." if not all else "No chats." }}</p>{% endfor %}
+<p>{% if all %}<a href="/chat/{{ p.key }}" accesskey="#"># Unread only</a>{% else %}<a href="/chat/{{ p.key }}?all=1" accesskey="#"># All chats</a>{% endif %}</p>
+{% endblock %}
+{% block foot %} · <a href="/chat" accesskey="*">* Apps</a>{% endblock %}

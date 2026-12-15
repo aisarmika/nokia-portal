@@ -1,0 +1,25 @@
+# Your stack, for Security -> Exploited vulns (CISA's Known Exploited
+# Vulnerabilities list: bugs attackers are using right now).
+#
+# A KEV entry matches when one of these words/phrases appears as whole words
+# in its "vendor product" (case doesn't matter): "github" matches
+# "GitHub Enterprise Server", "vite" matches "Vite" but not "Invite".
+# Up to 12 groups. Edit, then: docker compose restart app
+#
+# Deliberately NOT listed: "microsoft" and "windows" (dozens of desktop
+# entries a month). Add "windows" if you run Windows servers.
+
+[stack]
+"CI/CD & code" = ["jenkins", "gitlab", "github", "teamcity", "jetbrains", "atlassian", "jfrog",
+                  "sonatype", "sonarqube", "argo", "harbor", "vite", "npm", "hashicorp"]
+"Containers & k8s" = ["kubernetes", "docker", "containerd", "runc", "rancher", "openshift", "helm",
+                      "istio", "envoy", "linux kernel"]
+"Cloud & identity" = ["amazon", "aws", "azure", "google cloud", "oracle cloud", "cloudflare", "okta",
+                      "vmware", "citrix", "nutanix", "microsoft entra", "keycloak"]
+"Network edge" = ["fortinet", "palo alto", "ivanti", "cisco", "f5", "juniper", "sonicwall", "check point",
+                  "netscaler", "zyxel", "openvpn", "pulse secure", "sophos"]
+"Web & runtime" = ["nginx", "apache http", "tomcat", "struts", "activemq", "log4j", "spring", "openssl",
+                   "openssh", "node.js", "php", "python", "iis", "exchange", "sharepoint"]
+"Data & ops" = ["redis", "elastic", "grafana", "postgresql", "mysql", "mongodb", "veeam", "commvault",
+                "moveit", "zabbix", "prometheus", "splunk"]
+"Home lab" = ["debian", "openwrt", "pi-hole", "caddy", "tailscale", "raspberry"]

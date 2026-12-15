@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import k, pager with context %}
+{% block body %}
+<p>Sessions: {{ sessions }} · Backup codes left: {{ codes }}{% if codes < 3 %} <span class="w">(make new ones)</span>{% endif %}{% if locked %}<br><span class="e">This network is locked out</span>{% endif %}</p>
+{{ k(1, "/security/sessions", "Sessions: see or end one") }}
+{% for e in events %}<p{% if e[1] in alert %} class="e"{% endif %}>{{ e[0]|ts }} {{ labels.get(e[1], e[1]) }}<br><span class="m">{{ e[2] or "-" }}{% if e[3] %} {{ e[3] }}{% endif %}{% if e[4] %} · {{ e[4] }}{% endif %}</span></p>
+{% else %}<p class="m">No events yet.</p>{% endfor %}
+{{ pager(p, pages, "/security/log?") }}
+{% endblock %}
+{% block foot %} · <a href="/security">Security</a>{% endblock %}

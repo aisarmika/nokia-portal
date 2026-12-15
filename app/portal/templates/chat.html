@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "_m.html" import k with context %}
+{% block body %}
+{% for p in providers %}{{ k(loop.index, "/chat/" ~ p.key, p.name, "" if p.configured else "not set up") }}{% endfor %}
+{% endblock %}
